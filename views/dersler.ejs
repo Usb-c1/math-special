@@ -1,0 +1,5 @@
+<%- include('head') %><h1>Dersler</h1>
+<p><a class="btn <%= !tur?'on':'' %>" href="/dersler">Tümü</a> <% TYPES.forEach(t => { %><a class="btn <%= tur===t?'on':'' %>" href="/dersler?tur=<%= encodeURIComponent(t) %>"><%= t %></a> <% }) %></p>
+<div class="grid two"><% list.forEach((s,i) => { %><article class="card c<%= i%3+1 %>"><h3><%= s.title %></h3><p><%= s.description %></p><p><b><%= s.duration %></b></p><a class="btn sun" href="/iletisim?not=<%= encodeURIComponent('İlgilendiğim ders: '+s.title) %>">Görüşme Talep Et</a></article><% }) %></div>
+<% if (!list.length) { %><p>Bu türde henüz ders yok. “Tümü” ile diğer paketlere bakabilirsiniz.</p><% } %>
+<%- include('foot') %>

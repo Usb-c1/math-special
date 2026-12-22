@@ -1,0 +1,13 @@
+<%- include('head') %><h1>Görüşme Talebi</h1>
+<% if (ok) { %><div class="card c3" data-party><h2>Harika, talebin ulaştı! 🎉</h2>En kısa sürede iletişime geçilecek.</div><% } %>
+<% if (errors.length) { %><ul class="card c2" role="alert"><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul><% } %>
+<form method="post" class="card">
+<label>Ad Soyad<input name="name" value="<%= v.name %>" required minlength="5" maxlength="60" data-msg="Ad ve soyadı yazın."></label>
+<label>Veli/Öğrenci telefonu<input name="phone" type="tel" value="<%= v.phone %>" required pattern="(\+?90|0)?\s?5[0-9]{2}\s?[0-9]{3}\s?[0-9]{2}\s?[0-9]{2}" data-msg="05XX XXX XX XX biçiminde yazın."></label>
+<label>E-posta<input name="email" type="email" value="<%= v.email %>" required maxlength="100" data-msg="Geçerli bir e-posta yazın."></label>
+<label>Sınıf<select name="grade" required data-msg="Sınıf seçin."><option value="">Seçin</option><% ['5','6','7','8'].forEach(g => { %><option value="<%= g %>" <%= v.grade===g?'selected':'' %>><%= g %>. Sınıf</option><% }) %></select></label>
+<label>Ders türü<select name="lesson" required data-msg="Ders türü seçin."><option value="">Seçin</option><% ['Evde Birebir','Online'].forEach(l => { %><option <%= v.lesson===l?'selected':'' %>><%= l %></option><% }) %></select></label>
+<label>İstanbul yakası ve ilçe<select name="area" required data-msg="İlçe seçin."><option value="">Seçin</option><% Object.entries(DISTRICTS).forEach(([side,list]) => { %><optgroup label="<%= side %> Yakası"><% list.forEach(d => { %><option value="<%= side %>|<%= d %>" <%= v.area===side+'|'+d?'selected':'' %>><%= d %> (<%= side %>)</option><% }) %></optgroup><% }) %></select></label>
+<label>Not / Mesaj<textarea name="note" maxlength="1000"><%= v.note %></textarea></label>
+<p>Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p><button class="btn coral">Talebi gönder</button></form>
+<%- include('foot') %>

@@ -1,0 +1,5 @@
+<%- include('head') %><h1>Yazılar</h1>
+<form><input name="q" value="<%= s %>" placeholder="Yazılarda ara"> <select name="kategori"><option value="">Tüm kategoriler</option><% cats.forEach(c => { %><option <%= k===c.category?'selected':'' %>><%= c.category %></option><% }) %></select> <button class="btn teal">Ara</button></form>
+<div class="grid"><% list.forEach((a,i) => { %><article class="card c<%= i%3+1 %>"><small><%= a.category %></small><h3><%= a.title %></h3><p><%= a.summary %></p><a class="btn" href="/yazilar/<%= a.id %>">Yazıyı oku</a></article><% }) %></div>
+<% if (!list.length) { %><p>Sonuç yok. Başka bir kelime veya kategori deneyin.</p><% } %>
+<%- include('foot') %>

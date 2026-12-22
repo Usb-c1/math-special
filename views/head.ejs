@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathCraft | Umut Can Batasul LGS Matematik</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch(e){}</script></head><body>
+<button id="menu" class="btn" aria-label="Menüyü aç veya kapat" aria-expanded="false">☰</button>
+<nav id="side"><button id="theme" class="btn sun">Defter / Kara tahta</button>
+<a class="logo" href="/"><% if (hasLogo) { %><img src="/images/logo.png" alt="MathCraft"><% } else { %><svg viewBox="0 0 160 40" role="img" aria-label="MathCraft"><rect width="38" height="38" rx="10" fill="#7c4dff"/><text x="8" y="28" fill="#fff" font-size="26">√</text><text x="46" y="28" fill="currentColor" font-size="23">MathCraft</text></svg><% } %></a>
+<% [['/','✏️','Hakkımda','yaz'],['/dersler','📏','Dersler','egil'],['/oyunlar','🎲','Oyun & Testler','zipla'],['/yazilar','📓','Yazılar','sayfa'],['/iletisim','🧽','Görüşme Talebi','sil'],['/admin','🔑','Öğretmen Paneli','egil']].forEach(([u,i,n,a]) => { %>
+<a class="btn <%= path===u ? 'on' : '' %>" href="<%= u %>"><span class="i <%= a %>"><%= i %></span> <%= n %></a><% }) %></nav>
+<div id="math"></div><main>

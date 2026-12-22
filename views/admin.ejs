@@ -1,0 +1,11 @@
+<%- include('head') %><h1>Öğretmen Paneli</h1><form method="post" action="/admin/logout"><button class="btn">Çıkış yap</button></form>
+<% const L={title:'Başlık',category:'Kategori',summary:'Özet',body:'Metin',type:'Tür',duration:'Süre',description:'Açıklama'} %>
+<% Object.entries(FORMS).forEach(([t,cols]) => { %><h2><%= t==='articles'?'Yazılar':'Ders Paketleri' %></h2>
+<% [{}, ...data[t]].forEach(r => { %><details class="card"><summary><%= r.title || '+ Yeni ekle' %></summary><form method="post" action="/admin/<%= t %><%= r.id?'/'+r.id:'' %>">
+<% cols.forEach(c => { %><label><%= L[c] %><% if (c==='type') { %><select name="type"><% TYPES.forEach(x => { %><option <%= r.type===x?'selected':'' %>><%= x %></option><% }) %></select><% } else if (['body','summary','description'].includes(c)) { %><textarea name="<%= c %>" required><%= r[c] %></textarea><% } else { %><input name="<%= c %>" value="<%= r[c] %>" required><% } %></label><% }) %>
+<button class="btn teal"><%= r.id?'Güncelle':'Ekle' %></button> <% if (r.id) { %><button class="btn coral" formaction="/admin/<%= t %>/<%= r.id %>/sil" formnovalidate data-confirm>Sil</button><% } %></form></details><% }) }) %>
+<h2>Görüşme Talepleri</h2><% inquiries.forEach(r => { %><form class="card" method="post" action="/admin/inquiries/<%= r.id %>">
+<b><%= r.name %></b> (<%= r.grade %>. sınıf, <%= r.lesson %>, <%= r.district %>, <%= r.side %>)<p><%= r.phone %>, <%= r.email %><br><%= r.note %></p>
+<select name="status"><% STATUSES.forEach(s => { %><option <%= r.status===s?'selected':'' %>><%= s %></option><% }) %></select> <button class="btn teal">Durumu kaydet</button> <button class="btn coral" formaction="/admin/inquiries/<%= r.id %>/sil" data-confirm>Sil</button></form><% }) %>
+<h2>Liderlik Tablosu</h2><% scores.forEach(r => { %><form class="card" method="post" action="/admin/scores/<%= r.id %>/sil"><%= r.nick %>: <%= r.score %> <button class="btn coral" data-confirm>Sil</button></form><% }) %>
+<%- include('foot') %>

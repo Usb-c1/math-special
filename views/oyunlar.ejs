@@ -1,0 +1,13 @@
+<%- include('head') %><h1>Oyun & Testler</h1>
+<p><button class="btn on" data-tab="a">Tebeşir Maratonu</button> <button class="btn" data-tab="b">Kaygı Testi</button> <button class="btn" data-tab="c">Net Analizi</button></p>
+<section class="card tab" id="a"><h2>60 Saniye Tebeşir Maratonu</h2>
+<p>Süre: <b id="time">60</b> Puan: <b id="pts">0</b> Kombo: <b id="combo">0</b></p>
+<h3 id="qs" aria-live="polite">Hazır mısın?</h3><div id="opts" class="grid"></div><button id="start" class="btn coral">Başla</button>
+<form id="save" hidden><input id="nick" minlength="2" maxlength="20" required placeholder="Takma adın (gerçek adını yazma)"> <button class="btn teal">Skoru kaydet</button></form><p id="msg"></p>
+<h3>Liderlik Tablosu</h3><ol id="board"><% scores.forEach(s => { %><li><%= s.nick %>: <%= s.score %></li><% }) %></ol></section>
+<section class="card tab" id="b" hidden><h2>5 Soruluk Veli & Sınav Kaygısı Testi</h2><div id="quiz"></div><p>Bu kısa test bir ön fikir verir, psikolojik tanı yerine geçmez.</p></section>
+<section class="card tab" id="c" hidden><h2>LGS Matematik Net Analizi</h2>
+<label>Doğru: <b id="dv">10</b><input type="range" id="d" min="0" max="20" value="10"></label>
+<label>Yanlış: <b id="yv">3</b><input type="range" id="y" min="0" max="20" value="3"></label>
+<h3>Net: <span id="net"></span></h3><div class="bar"><i id="fill"></i><span id="rocket">🚀</span></div><p id="advice"></p></section>
+<%- include('foot') %>
